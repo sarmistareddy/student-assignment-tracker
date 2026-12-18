@@ -74,6 +74,55 @@ Example of invalid JSON input and the resulting error response.
 
 Repository commit history showing the implemented project changes.
 
+## Testing Results
+
+The following scenarios were manually executed and verified:
+
+### 1. Assignment Management
+
+- Create, edit, and delete assignments.
+- Required-field validation.
+- Multiple assignments.
+- MongoDB data persistence after browser refresh.
+- Newest assignments displayed first.
+
+### 2. Search and Filtering
+
+- Search assignments by title.
+- Search assignments by subject.
+- Filter assignments by Pending, In Progress, and Completed.
+- Combine search with status filtering.
+
+### 3. Deadline Tracking
+
+- Overdue assignments.
+- Assignments due today and within three days.
+- Upcoming assignments.
+- Completed assignments excluded from the overdue count.
+
+### 4. Dashboard
+
+- Total assignments count.
+- Pending, In Progress, and Completed counts.
+- Overdue count.
+- Dashboard updates after editing and deleting assignments.
+
+### 5. Backend API
+
+- Health check and GET all assignments.
+- POST, PUT, and DELETE operations.
+- Required-field and invalid-status validation.
+- Invalid and non-existent MongoDB IDs.
+- Optional description and default Pending status.
+- Malformed JSON and null JSON handled with clean HTTP 400 JSON responses.
+
+### 6. User Interface
+
+- Submit and delete loading indicators.
+- Friendly backend-unavailable error.
+- Mobile responsive layout.
+- Empty assignment list handling.
+
 ## Technology Stack
 
 ### Frontend
