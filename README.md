@@ -243,6 +243,16 @@ Example format:
 
 No live demo link is included until the application has been deployed.
 
+## AI-Assisted Development
+
+Used CodeZero during development to:
+- Analyze backend CRUD operations and validation.
+- Review the project for potential bugs and edge cases.
+- Review and improve project documentation.
+- Get suggestions for testing and code quality.
+
+All AI-generated suggestions were reviewed and verified before applying changes.
+
 ## Future Improvements
 
 - Add user authentication and separate assignments by account
