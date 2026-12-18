@@ -235,11 +235,13 @@ MONGO_URI=your_mongodb_connection_string
 
 Do not commit the real MongoDB connection string or any credentials. Keep `.env` files private.
 
+### Frontend Environment Variable
+
 For local development, the frontend defaults to:
 
 http://localhost:5000/api/assignments
 
-For deployment, configure the following environment variable:
+For deployment, configure the following environment variable in Vercel:
 
 VITE_API_URL=https://student-assignment-tracker-backend.vercel.app/api/assignments
 
@@ -352,7 +354,6 @@ I used the Code0 VS Code extension during development to assist with understandi
 ### Outcome
 
 Code0 assisted throughout development, debugging, testing, and documentation. All applied suggestions were reviewed, and the application workflows were independently tested before deployment.
- applying changes.
 
 ## Future Improvements
 
@@ -361,10 +362,8 @@ Code0 assisted throughout development, debugging, testing, and documentation. Al
 - Support pagination or server-side filtering for large assignment lists
 - Add field-level character limits and stronger date validation
 - Improve handling of invalid stored dates
-- Configure the API URL through a frontend environment variable
 - Add automated backend and frontend tests
 - Improve accessibility and keyboard navigation
-- Add deployment configuration for the frontend and backend
 
 ## Author
 
