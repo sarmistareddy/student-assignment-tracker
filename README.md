@@ -30,6 +30,50 @@ The React frontend communicates with an Express REST API, and assignment data is
   - Upcoming
 - Show loading states, success messages, and API error messages
 
+## Screenshots
+
+### Assignment Dashboard
+
+![Assignment Dashboard](screenshots/01-assignment-dashboard.png)
+
+Overview of the assignment dashboard and its progress statistics.
+
+### Search and Status Filtering
+
+![Search and Status Filtering](screenshots/02-search-filter.png)
+
+Search by assignment title or subject and filter assignments by status.
+
+### Deadline Tracking
+
+![Deadline Tracking](screenshots/03-deadline-tracking.png)
+
+Visual deadline categories for completed, overdue, due-soon, and upcoming assignments.
+
+### API Create and Read
+
+![API Create and Read](screenshots/04a-api-read.png)
+
+API demonstration for creating and retrieving assignment records.
+
+### API Update and Delete
+
+![API Update and Delete](screenshots/04b-api-update-delete.png)
+
+API demonstration for updating and deleting assignment records.
+
+### Invalid JSON Error Handling
+
+![Invalid JSON Error Handling](screenshots/05-json-error-handling.png)
+
+Example of invalid JSON input and the resulting error response.
+
+### GitHub Repository Commit
+
+![GitHub Repository Commit](screenshots/06-github-commit.png)
+
+Repository commit history showing the implemented project changes.
+
 ## Technology Stack
 
 ### Frontend
@@ -222,26 +266,6 @@ npm run build    # Create a production build
 npm run lint     # Run ESLint
 npm run preview  # Preview the production build
 ```
-
-## Screenshots
-
-Screenshots can be added here after capturing the running application.
-
-Suggested images:
-
-1. Dashboard overview
-2. Add-assignment form
-3. Assignment list and status badges
-4. Search and status filtering
-5. Edit or delete interactions
-
-Example format:
-
-```markdown
-![Dashboard Overview](docs/screenshots/dashboard.png)
-```
-
-No live demo link is included until the application has been deployed.
 
 ## AI-Assisted Development
 
