@@ -23,12 +23,23 @@ const connectDB = async () => {
 
     return connection.connection;
   } catch (error) {
-    console.error("MongoDB connection failed:", {
+    const serverErrors = error.reason?.servers
+      ? Array.from(error.reason.servers.entries()).map(
+          ([address, server]) => ({
+            address,
+            type: server.type,
+            error: server.error?.message
+          })
+        )
+      : [];
+
+    console.error("MongoDB detailed connection failure:", {
       name: error.name,
       message: error.message,
-      cause: error.cause?.message,
       code: error.code,
-      reason: error.reason?.message
+      topologyType: error.reason?.type,
+      topologyError: error.reason?.error?.message,
+      serverErrors
     });
 
     throw error;
