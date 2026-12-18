@@ -28,6 +28,21 @@ app.use(cors({
 
 app.use(express.json());
 
+// Ensure MongoDB is connected before assignment API requests
+app.use("/api/assignments", async (req, res, next) => {
+  try {
+    await connectDB();
+    next();
+  } catch (error) {
+    console.error("Database connection error:", error.message);
+
+    return res.status(503).json({
+      success: false,
+      message: "Database temporarily unavailable. Please try again later."
+    });
+  }
+});
+
 // API routes
 app.use("/api/assignments", assignmentRoutes);
 
@@ -58,7 +73,6 @@ app.use((err, req, res, next) => {
     return next(err);
   }
 
-  // Handle malformed JSON requests
   if (err.type === "entity.parse.failed") {
     return res.status(400).json({
       success: false,
@@ -66,7 +80,6 @@ app.use((err, req, res, next) => {
     });
   }
 
-  // Handle other unexpected server errors
   console.error("Server error:", err.message);
 
   return res.status(500).json({
@@ -75,15 +88,19 @@ app.use((err, req, res, next) => {
   });
 });
 
-// Start server
-const PORT = process.env.PORT || 5000;
+// Local development only
+if (process.env.VERCEL !== "1") {
+  const PORT = process.env.PORT || 5000;
 
-const startServer = async () => {
-  await connectDB();
+  connectDB()
+    .then(() => {
+      app.listen(PORT, () => {
+        console.log(`Server running on port ${PORT}`);
+      });
+    })
+    .catch((error) => {
+      console.error("Failed to start server:", error.message);
+    });
+}
 
-  app.listen(PORT, () => {
-    console.log(`Server running on port ${PORT}`);
-  });
-};
-
-startServer();
+export default app;
