@@ -4,6 +4,12 @@ Student Assignment Tracker is a full-stack web application for organizing academ
 
 The React frontend communicates with an Express REST API, and assignment data is stored in MongoDB through Mongoose.
 
+## Live Demo
+
+- **Frontend:** https://student-assignment-tracker-frontend.vercel.app
+- **Backend API:** https://student-assignment-tracker-backend.vercel.app
+- **GitHub:** https://github.com/sarmistareddy/student-assignment-tracker
+
 ## Features
 
 - Add assignments with a title, subject, description, due date, and status
@@ -229,13 +235,13 @@ MONGO_URI=your_mongodb_connection_string
 
 Do not commit the real MongoDB connection string or any credentials. Keep `.env` files private.
 
-The frontend currently uses the following API address in `frontend/src/services/api.js`:
+For local development, the frontend defaults to:
 
-```text
 http://localhost:5000/api/assignments
-```
 
-It must be updated for an external or deployed frontend/backend configuration.
+For deployment, configure the following environment variable:
+
+VITE_API_URL=https://student-assignment-tracker-backend.vercel.app/api/assignments
 
 ## API Endpoints
 
@@ -316,15 +322,37 @@ npm run lint     # Run ESLint
 npm run preview  # Preview the production build
 ```
 
-## AI-Assisted Development
 
-Used CodeZero during development to:
-- Analyze backend CRUD operations and validation.
-- Review the project for potential bugs and edge cases.
-- Review and improve project documentation.
-- Get suggestions for testing and code quality.
+## AI-Assisted Development – Code0
 
-All AI-generated suggestions were reviewed and verified before applying changes.
+I used the Code0 VS Code extension during development to assist with understanding, implementing, reviewing, testing, and documenting the application.
+
+### Development Activities
+
+**1. Project Understanding and Architecture Review**
+- Used Code0 to inspect the existing project structure and understand the frontend-backend architecture.
+- Independently verified the folder structure and application flow.
+
+**2. Backend API and Validation Review**
+- Used Code0 to review CRUD operations, request validation, and error handling.
+- Tested GET, POST, PUT, and DELETE endpoints using PowerShell and verified the database operations.
+
+**3. Frontend Functionality Review**
+- Used Code0 to review assignment management, search, status filtering, and deadline tracking.
+- Independently tested these features in the browser.
+
+**4. Testing and Debugging**
+- Used Code0 to prepare a manual testing checklist and identify potential edge cases.
+- Executed the test cases and verified the actual application responses.
+
+**5. Documentation and Code Quality**
+- Used Code0 to review and improve README documentation and identify possible improvements.
+- Reviewed the suggested changes before applying them.
+
+### Outcome
+
+Code0 assisted throughout development, debugging, testing, and documentation. All applied suggestions were reviewed, and the application workflows were independently tested before deployment.
+ applying changes.
 
 ## Future Improvements
 
