@@ -23,7 +23,14 @@ const connectDB = async () => {
 
     return connection.connection;
   } catch (error) {
-    console.error("MongoDB connection failed:", error.message);
+    console.error("MongoDB connection failed:", {
+      name: error.name,
+      message: error.message,
+      cause: error.cause?.message,
+      code: error.code,
+      reason: error.reason?.message
+    });
+
     throw error;
   } finally {
     isConnecting = null;
